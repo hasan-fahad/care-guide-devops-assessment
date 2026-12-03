@@ -1,0 +1,25 @@
+services:
+  api:
+    image: care-guide-api:1.0.0
+    container_name: care-guide-api
+    ports:
+      - "18080:8080"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    environment:
+      APP_NAME: care-guide-api
+      APP_VERSION: "1.0.0"
+      APP_ENV: production
+      LOG_LEVEL: INFO
