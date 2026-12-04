@@ -1,4 +1,4 @@
-FROM python:3.12.14-slim-bookworm AS builder
+FROM python:3.12.14-slim-trixie AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -11,7 +11,7 @@ RUN python -m venv /opt/venv
 RUN /opt/venv/bin/pip install --no-cache-dir --upgrade pip==26.1.2
 RUN /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
-FROM python:3.12.14-slim-bookworm AS runtime
+FROM python:3.12.14-slim-trixie AS runtime
 
 LABEL org.opencontainers.image.title="Care Guide API"
 LABEL org.opencontainers.image.description="Production-ready Care Guide API"
